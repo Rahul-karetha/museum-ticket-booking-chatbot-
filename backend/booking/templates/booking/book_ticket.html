@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Ticket</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="light-theme">
+<div class="background-carousel" style="
+    animation: carousel 30s infinite;
+    filter: blur(8px) brightness(0.7);
+"></div>
+    <nav class="navbar">
+        <div class="logo">🎟️ Museum Assistant</div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/explore" class="nav-link">Explore</a></li>
+            <li><a href="/your-tickets" class="nav-link">Your Tickets</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+            {% else %}
+                <li><a href="/login" class="nav-link">Login</a></li>
+            {% endif %}
+            <li><button id="theme-toggle">🌙</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>🎟️ Book Your Ticket</h1>
+
+        <!-- Event Details -->
+        <section class="event-details">
+            <h2>{{ event.name }}</h2>
+            <p><b>🏛️ Museum:</b> {{ event.museum_name }}</p>
+            <p><b>📍 Location:</b> {{ event.location }}</p>
+            <p><b>📅 Date:</b> {{ event.date }} {{ event.time }}</p>
+            <p><b>💵 Price:</b> ₹{{ event.price }}</p>
+            <p><b>🪑 Available Seats:</b> {{ event.available_seats }}</p>
+        </section>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <!-- Booking Form -->
+        <form method="POST" class="booking-form">
+            {% csrf_token %}
+
+            {% if not user.is_authenticated %}
+            <label for="email">Your Email:</label>
+            <input type="email" name="email" required>
+            <br><br>
+            {% endif %}
+
+            <label for="count">Number of Tickets:</label>
+            <input type="number" name="count" min="1" max="{{ event.available_seats }}" required>
+            <br><br>
+
+            <button type="submit" class="book-btn">Confirm Booking</button>
+        </form>
+    </main>
+
+    <footer>
+        <p class="foot">&copy; 2025-2026 <br> MUSEUM TICKETING CHATBOT</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+
+

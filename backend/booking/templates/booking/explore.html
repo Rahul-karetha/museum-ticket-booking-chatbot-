@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Museums</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="light-theme">
+<div class="background-carousel" style="
+    animation: carousel 30s infinite;
+    filter: blur(8px) brightness(0.7);
+"></div>
+   <nav class="navbar">
+        <div class="logo">🎟️ Museum Assistant</div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/explore" class="nav-link">Explore</a></li>
+            <li><a href="/your-tickets" class="nav-link">Your Tickets</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+            {% else %}
+                <li><a href="/login" class="nav-link">Login</a></li>
+            {% endif %}
+            <li><button id="theme-toggle">🌙</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>🏛️ Explore Museums</h1>
+        <div class="card-container">
+            {% for museum in museums %}
+            <div class="card">
+                <h2>{{ museum.name }}</h2>
+                <p><b>📍 Location:</b> {{ museum.location }}</p>
+               <form action="{% url 'museum_detail' museum.id %}" method="get" style="display:inline;">
+    <button type="submit" class="view-btn">View Details</button>
+</form>
+
+
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+   <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+<footer>
+    <p class="foot">&copy; 2025-2026 <br> MUSEUM TICKETIING CHATBOT</p>
+</footer>
+</html>

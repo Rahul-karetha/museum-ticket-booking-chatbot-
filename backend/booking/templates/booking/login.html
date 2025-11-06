@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museum Login</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Museum Ticket Assistant 🎟️</h1>
+    <div class="form-box">
+      <h2>Login</h2>
+      <form method="POST">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+
+        <!-- Normal User Login Button -->
+        <button type="submit" name="admin_login" value="false">Login</button>
+
+        <!-- Museum Admin Login Button -->
+        <button type="submit" name="admin_login" value="true" style="background-color:#d9534f; color:white; margin-top:10px;">
+          Login as Museum Admin
+        </button>
+      </form>
+      <p>Don't have an account? <a href="/register/">Create one</a></p>
+      <p>Are you a museum admin? <a href="/register_admin/">Create admin account</a></p>
+      {% if messages %}
+        {% for message in messages %}
+          <p id="error-message">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</body>
+<footer>
+    <p class="foot">&copy; 2025-2026 <br> MUSEUM TICKETIING CHATBOT</p>
+</footer>
+</html>

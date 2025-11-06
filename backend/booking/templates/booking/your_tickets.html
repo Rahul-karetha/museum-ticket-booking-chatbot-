@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Tickets</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="light-theme">
+<div class="background-carousel" style="
+    animation: carousel 30s infinite;
+    filter: blur(8px) brightness(0.7);
+"></div>
+    <nav class="navbar">
+        <div class="logo">🎟️ Museum Assistant</div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/explore" class="nav-link">Explore</a></li>
+            <li><a href="/your-tickets" class="nav-link">Your Tickets</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="/logout" class="nav-link">Logout</a></li>
+            {% else %}
+                <li><a href="/login" class="nav-link">Login</a></li>
+            {% endif %}
+            <li><button id="theme-toggle">🌙</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>🎟️ Your Tickets</h1>
+
+        {% if tickets %}
+            <div class="card-container">
+                {% for ticket in tickets %}
+                    <div class="card">
+                        <h2>{{ ticket.event }}</h2>
+                        <p><b>Museum:</b> {{ ticket.museum }}</p>
+                        <p><b>Date:</b> {{ ticket.date }}</p>
+                        <p><b>Quantity:</b> {{ ticket.quantity }}</p>
+
+                        {% if ticket.qr_code %}
+                            <p><b>Your QR Code Ticket:</b></p>
+                            <img src="data:image/png;base64,{{ ticket.qr_code }}" alt="QR Code" class="ticket-qr" />
+                        {% else %}
+                            <p><i>QR code not available</i></p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You have not booked any tickets yet.</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'clear_user_tickets' %}">
+    {% csrf_token %}
+    <button type="submit" class="book-btn">Clear All My Tickets</button>
+</form>
+
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+<footer>
+    <p class="foot">&copy; 2025-2026 <br> MUSEUM TICKETING CHATBOT</p>
+</footer>
+</html>

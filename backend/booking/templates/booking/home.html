@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Museum Ticket Assistant</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="light-theme">
+<div class="background-carousel" style="
+    animation: carousel 30s infinite;
+    filter: blur(8px) brightness(0.7);
+"></div>
+
+    <nav class="navbar">
+        <div class="logo">🎟️ Museum Assistant</div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/explore" class="nav-link">Explore</a></li>
+            <li><a href="/your-tickets" class="nav-link">Your Tickets</a></li>
+            {% if user.is_authenticated %}
+    <li><a href="/logout" class="nav-link">Logout</a></li>
+{% else %}
+    <li><a href="/login" class="nav-link">Login</a></li>
+{% endif %}
+
+            <li><button id="theme-toggle">🌙 </button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>🎟️ Welcome to Museum Ticket Assistant</h1>
+<!--        <p>Select one of the options below:</p>-->
+
+        <div class="card-container">
+            <div class="card">
+                <h2>🏛️ Events & Museums</h2>
+                <p>Explore available museums and their events.</p>
+                <button onclick="window.location.href='/explore'">Explore</button>
+            </div>
+            <div class="card">
+                <h2>🤖 Ask Chatbot</h2>
+                <p>Have questions?<br> Ask our virtual assistant.</p>
+                <button onclick="openChatbot()">Open Chatbot</button>
+            </div>
+            <div class="card">
+                <h2>🎟️ Your Tickets</h2>
+                <p>View your booked tickets and event history.</p>
+                <button onclick="window.location.href='/your-tickets'">My Bookings</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+<footer>
+    <p class="foot">&copy; 2025-2026 <br> MUSEUM TICKETIING CHATBOT</p>
+</footer>
+</html>
